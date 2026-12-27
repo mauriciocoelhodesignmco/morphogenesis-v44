@@ -36,9 +36,9 @@
     {
       "path": "film_1080p.mp4",
       "source": "V44_Master_Film_50s_1080p24.mp4",
-      "bytes": 25162671,
-      "mib": 23.996993,
-      "sha256": "7cde7435260c17cfdd7aaafc92f59ce6aa7973c20d1d25ddd110460bcc126570",
+      "bytes": 48746012,
+      "mib": 46.48782,
+      "sha256": "721951d847ef6a7e98da1ef66637149a65f432c9343d3b082a02eb5392a4d027",
       "ffprobe": {
         "width": 1920,
         "height": 1080,
@@ -57,30 +57,31 @@
         "audio_stream_sha256": "4db7d1c6846cb98025ba903576d5ea76a9c801cd3e9344747a8be9e6e5d51030",
         "cfr": true,
         "profile": "High",
-        "video_bitrate_bps": 3714410,
-        "audio_bitrate_bps": 305738
+        "video_bitrate_bps": 7487745,
+        "audio_bitrate_bps": 305738,
+        "nb_read_frames": 1200
       },
-      "target_video_kbps": 3761,
-      "ssim": 0.982569,
-      "psnr_db": 40.474507,
+      "target_video_kbps": 7604,
+      "ssim": 0.989538,
+      "psnr_db": 43.445388,
       "attempts": [
         {
-          "target_video_kbps": 3500,
-          "bytes": 23572385,
-          "ssim": 0.981641,
-          "psnr_db": 40.182399
+          "target_video_kbps": 7000,
+          "bytes": 45082928,
+          "ssim": 0.988899,
+          "psnr_db": 43.095785
         },
         {
-          "target_video_kbps": 3753,
-          "bytes": 25105779,
-          "ssim": 0.98255,
-          "psnr_db": 40.469997
+          "target_video_kbps": 7586,
+          "bytes": 48636138,
+          "ssim": 0.989518,
+          "psnr_db": 43.438296
         },
         {
-          "target_video_kbps": 3761,
-          "bytes": 25162671,
-          "ssim": 0.982569,
-          "psnr_db": 40.474507
+          "target_video_kbps": 7604,
+          "bytes": 48746012,
+          "ssim": 0.989538,
+          "psnr_db": 43.445388
         }
       ]
     },
@@ -901,10 +902,11 @@
     }
   ],
   "validation": {
-    "all_under_24_5_mib": true,
-    "max_file_bytes": 25162671,
-    "total_bytes": 49247431,
-    "total_mib": 46.96601,
-    "file_count": 32
+    "all_under_24_5_mib": false,
+    "max_file_bytes": 48746012,
+    "total_bytes": 72830772,
+    "total_mib": 69.456837,
+    "file_count": 32,
+    "all_under_48_mib": true
   }
 }
