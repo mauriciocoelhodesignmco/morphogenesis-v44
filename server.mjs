@@ -14,7 +14,7 @@ const EXACT_ALLOWLIST = new Set([
   '/media_manifest.json',
 ]);
 
-const PREFIX_ALLOWLIST = ['/assets/', '/posters/', '/specimens/'];
+const PREFIX_ALLOWLIST = ['/assets/', '/posters/', '/specimens/', '/creatures/'];
 
 const MIME_TYPES = new Map([
   ['.html', 'text/html; charset=utf-8'],
@@ -26,12 +26,14 @@ const MIME_TYPES = new Map([
   ['.json', 'application/json; charset=utf-8'],
   ['.svg', 'image/svg+xml'],
   ['.png', 'image/png'],
+  ['.v45c', 'application/octet-stream'],
+  ['.v45a', 'application/octet-stream'],
 ]);
 
 function getCacheControl(pathname, ext) {
   if (pathname === '/index.html') return 'no-cache';
   if (pathname.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
-  if (ext === '.mp4' || ext === '.webp' || ext === '.png' || ext === '.svg') {
+  if (ext === '.mp4' || ext === '.webp' || ext === '.png' || ext === '.svg' || ext === '.v45c' || ext === '.v45a') {
     return 'public, max-age=86400';
   }
   if (ext === '.json') return 'public, max-age=3600';
