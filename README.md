@@ -1,24 +1,24 @@
-# Morphogenesis V44 — Full HD Three.js r187
+# Morphogenesis V46 — Full HD Three.js r187
 
-Experiência web híbrida em **Three.js r187** com:
-- **Filme 1080p (50 s · 24 fps · BT.709)** com gestão de cor 1:1 (`NoToneMapping` + `sRGB`) e trilha cinematográfica sincronizada via Web Audio API.
-- **Galeria 3D interativa** com os 13 espécimes heroicos e pool seguro de decodificadores (`<= 4` vídeos simultâneos).
-- **Coda Esporos WebGL** em tempo real (`60 fps`).
+Interactive hybrid **Three.js r187** web exhibition featuring:
+- **1080p Film (50 s · 24 fps · BT.709 · 7.49 Mbps):** 1:1 color-faithful playback (`NoToneMapping` + `sRGB`) with Web Audio synchronized soundtrack.
+- **Live 3D Specimens (13 × ~238K–518K triangles · 60 fps · 360°):** full 360° real-time biological organisms rendered in their exact original film studios with tactile spring-wave touch interaction, 360° orbital light rotation, and `V46C v2` (`Uint32`) ultra-detail meshes.
+- **Specimens Gallery & Real-Time WebGL Spores Coda:** 3D interactive specimen wall (`<= 4` active video decoders) and 60 fps optical spore field.
 
-## GitHub Pages
-URL pública: `https://mauriciocoelhodesignmco.github.io/morphogenesis-v44/`
+## Live Site (GitHub Pages)
+https://mauriciocoelhodesignmco.github.io/morphogenesis-v44/
 
-## Publicar no Google Cloud Run (`*.cloud.run`) via Antigravity Remote
-Este repositório já inclui `server.mjs` (zero dependências, `0.0.0.0:${PORT:-8080}`, suporte a `HTTP 206 Range` para seeking instantâneo de vídeo), `package.json` (`engines.node >= 22`) e `.gcloudignore` compatível com `--no-build` do Google Cloud Starter Tier.
+## Deploy to Google Cloud Run (`*.cloud.run`) via Antigravity Remote
+Includes zero-dependency `server.mjs` (`0.0.0.0:${PORT:-8080}` with full `HTTP 206 Partial Content` Range streaming), `package.json` (`engines.node >= 22`), and `.gcloudignore` compatible with Google Cloud Starter Tier `--no-build`.
 
-No **Antigravity App (modo `Remote`)** ou em `antigravity.google.com`, conecte `mauriciocoelhodesignmco/morphogenesis-v44` e envie:
+In **Antigravity App (Remote)** or at `antigravity.google.com`, connect `mauriciocoelhodesignmco/morphogenesis-v44` and send:
 
 ```text
 Deploy this repo to Google Cloud Run (Node.js server.mjs on PORT 8080, --no-build) and map morphogenesis-v44.cloud.run
 ```
 
-## Rodar localmente
+## Run Locally
 ```bash
 npm start
 ```
-Acesse `http://127.0.0.1:8080/`.
+Open `http://127.0.0.1:8080/`.
