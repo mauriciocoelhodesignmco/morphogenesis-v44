@@ -7,11 +7,17 @@ const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = '0.0.0.0';
 
+const SECURITY_HEADERS = Object.freeze({
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'",
+});
+
 const EXACT_ALLOWLIST = new Set([
   '/index.html',
   '/film_1080p.mp4',
   '/film_720p.mp4',
-  '/media_manifest.json',
 ]);
 
 const PREFIX_ALLOWLIST = ['/assets/', '/posters/', '/specimens/', '/creatures/'];
@@ -43,6 +49,7 @@ function getCacheControl(pathname, ext) {
 function sendText(res, status, message, method = 'GET') {
   const body = Buffer.from(message, 'utf8');
   res.writeHead(status, {
+    ...SECURITY_HEADERS,
     'Content-Type': 'text/plain; charset=utf-8',
     'Content-Length': body.length,
     'Cache-Control': 'no-store',
@@ -152,10 +159,10 @@ const server = http.createServer(async (req, res) => {
   const cacheControl = getCacheControl(resolved.pathname, ext);
   const totalSize = stat.size;
   const baseHeaders = {
+    ...SECURITY_HEADERS,
     'Content-Type': contentType,
     'Accept-Ranges': 'bytes',
     'Cache-Control': cacheControl,
-    'X-Content-Type-Options': 'nosniff',
   };
 
   const rangeHeader = req.headers.range;
